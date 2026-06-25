@@ -225,11 +225,13 @@ class _LetterDetailScreenState extends State<LetterDetailScreen>
                   const SizedBox(height: 14),
                   _InfoCard(
                     icon: Icons.info_outline_rounded,
-                    title: 'Letter: ${item.transliteration}',
-                    body: 'Arabic: ${item.arabic}\n'
-                        'Name: ${item.meaning}\n'
-                        '${item.hint != null ? "Tip: ${item.hint}" : ""}'
-                        '\nAudio file: ${item.audioPath}',
+                    title: 'Letter Details',
+                    body: [
+                      'Arabic Script: ${item.arabic}',
+                      'Pronunciation Name: ${item.meaning}',
+                      if (item.hint != null && item.hint!.isNotEmpty) 'Tip: ${item.hint}',
+                      'Audio Pathway: assets/${item.audioPath}',
+                    ].join('\n'), // Joins only the non-null elements with a clean newline break
                     color: const Color(0xFFD4AF37),
                   ),
                   const SizedBox(height: 14),
@@ -297,13 +299,23 @@ class _InfoCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: 14)),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold, 
+                    fontSize: 14,
+                    color: Color(0xFF2C2520),
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(body,
-                    style:
-                        TextStyle(fontSize: 13, color: Colors.grey[600], height: 1.5)),
+                Text(
+                  body,
+                  style: TextStyle(
+                    fontSize: 13, 
+                    color: Colors.grey[700], 
+                    height: 1.5,
+                  ),
+                ),
               ],
             ),
           ),
