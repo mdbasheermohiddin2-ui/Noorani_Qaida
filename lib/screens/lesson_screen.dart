@@ -191,7 +191,7 @@ class _LessonScreenState extends State<LessonScreen> {
                       crossAxisCount: 3,
                       crossAxisSpacing: 12,
                       mainAxisSpacing: 12,
-                      childAspectRatio: 0.82, // Balanced profile ratio
+                      childAspectRatio: 0.76, // Balanced profile ratio
                     ),
                     itemCount: lesson.items.length,
                     itemBuilder: (context, index) {
@@ -270,58 +270,51 @@ class _LetterCard extends StatelessWidget {
                 width: 2,
               ),
             ),
-            padding: const EdgeInsets.all(12.0),
+            padding: const EdgeInsets.symmetric(horizontal: 6.0, vertical: 6.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Expanded(
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: isPlaying 
-                          ? lesson.accentColor.withOpacity(0.22)
-                          : lesson.accentColor.withOpacity(0.08), 
-                    ),
-                    padding: const EdgeInsets.all(14.0), // Increased internal safety padding
-                    child: Container(
-  width: double.infinity,
-  decoration: BoxDecoration(
-    shape: BoxShape.circle,
-    color: isPlaying 
-        ? lesson.accentColor.withOpacity(0.22)
-        : lesson.accentColor.withOpacity(0.08), 
-  ),
-  padding: const EdgeInsets.all(14.0), 
-  child: Align(
-    // CHANGED: Swapped 'Center' for 'Align' to support the custom offset layout
-    alignment: const Alignment(0.0, 0.15), 
-    child: FittedBox(
-      fit: BoxFit.scaleDown, 
-      child: Text(
-        item.arabic,
-        locale: const Locale('ar'),
-        style: const TextStyle(
-          fontFamily: 'Amiri',
-          fontSize: 42, 
-          fontWeight: FontWeight.bold,
-          color: Color(0xFF1E1E1E), 
-          height: 1.1, 
+  child: Container(
+    width: double.infinity,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: isPlaying 
+          ? lesson.accentColor.withOpacity(0.18) // Slightly lighter for contrast
+          : lesson.accentColor.withOpacity(0.06), 
+      border: Border.all(
+        color: isPlaying ? lesson.accentColor.withOpacity(0.4) : Colors.transparent,
+        width: 1.5, // Creates a subtle secondary boundary ring
+      ),
+    ),
+    // REMOVED: The duplicate inner container shell & heavy padding
+    padding: const EdgeInsets.all(4.0), // Tight, minimal safe zone padding
+    child: Align(
+      alignment: const Alignment(0.0, 0.05), // Tailored slight drop to center diacritics
+      child: FittedBox(
+        fit: BoxFit.scaleDown, // Allows text to dynamically stretch to edges safely
+        child: Text(
+          item.arabic,
+          locale: const Locale('ar'),
+          style: const TextStyle(
+            fontFamily: 'Amiri',
+            fontSize: 46, // Lifted baseline height 
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF1E1E1E), 
+            height: 1.0, // Tighter bounding block stops internal vertical cutoff
+          ),
+          textDirection: TextDirection.rtl,
+          textAlign: TextAlign.center,
         ),
-        textDirection: TextDirection.rtl,
-        textAlign: TextAlign.center,
       ),
     ),
   ),
 ),
-
-                  ),
-                ),
                 const SizedBox(height: 10),
                 Text(
                   item.transliteration,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: isPlaying ? lesson.accentColor : const Color(0xFF4A4A4A),
                   ),

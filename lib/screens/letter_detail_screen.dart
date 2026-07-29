@@ -115,6 +115,7 @@ class _LetterDetailScreenState extends State<LetterDetailScreen>
                   ),
                   const SizedBox(height: 24),
                   // The Arabic letter (animated when playing)
+                                    // The Arabic letter (animated when playing)
                   ScaleTransition(
                     scale: _isPlaying ? _pulseAnimation : const AlwaysStoppedAnimation(1.0),
                     child: Container(
@@ -128,17 +129,25 @@ class _LetterDetailScreenState extends State<LetterDetailScreen>
                           width: 2,
                         ),
                       ),
-                      child: Center(
-                        child: Text(
-                          item.arabic,
-                          style: TextStyle(
-                            fontFamily: 'Amiri',
-                            fontSize: item.arabic.length > 3 ? 42 : 72,
-                            color: color,
-                            fontWeight: FontWeight.bold,
+                      padding: const EdgeInsets.all(16.0), // Boundary margin protection
+                      child: Align(
+                        // FIXED: Uses Align with a micro-downward offset to balance top-heavy Tanween characters
+                        alignment: const Alignment(0.0, 0.15), 
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown, // Dynamically scales multi-character text cleanly
+                          child: Text(
+                            item.arabic,
+                            locale: const Locale('ar'), // FORCES correct Arabic diacritic anchor snap
+                            style: const TextStyle(
+                              fontFamily: 'Amiri',
+                              fontSize: 78, // Target ideal crisp font size for standalone characters
+                              color: Color(0xFF1E1E1E), // High-contrast modern premium text color
+                              fontWeight: FontWeight.bold,
+                              height: 1.1, // Fixed height bounding box for alignment safety
+                            ),
+                            textDirection: TextDirection.rtl,
+                            textAlign: TextAlign.center,
                           ),
-                          textDirection: TextDirection.rtl,
-                          textAlign: TextAlign.center,
                         ),
                       ),
                     ),
